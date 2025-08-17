@@ -2,6 +2,7 @@
 using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using System;
+using System.Threading;
 
 namespace Selenium
 {
@@ -9,10 +10,18 @@ namespace Selenium
     public class UnitTest1
     {
         private IWebDriver driver;
+
+        [TestInitialize]
+        public void Initialize()
+        {
+            
+            driver = new ChromeDriver();
+        }
+
         [TestMethod]
         public void TestMethod1()
         {
-            driver = new ChromeDriver();
+            
 
             driver.Navigate().GoToUrl("https://www.google.com");
             driver.Manage().Window.Maximize();
@@ -48,10 +57,37 @@ namespace Selenium
 
         }
 
+        [TestMethod]
+
+        public void testmethod3()
+
+        {
+            driver.Navigate().GoToUrl("http://demoqa.com/alerts");
+            driver.Manage().Window.Maximize();
+
+            IWebElement element = driver.FindElement(By.XPath("//button[@id='timerAlertButton']"));
+            IJavaScriptExecutor js = (IJavaScriptExecutor)driver;
+            js.ExecuteScript("arguments[0].scrollIntoView(true);", element);
+
+            driver.FindElement(By.XPath("//button[@id='timerAlertButton']")).Click();
+            Thread.Sleep(5000);
+
+            IAlert alert = driver.SwitchTo().Alert();
+
+            alert.Accept();
+
+          
+
+            
+
+
+        }
+
 
         [TestCleanup]
         public void close()
         {
+            Console.WriteLine("close");
            
         }
     }
